@@ -368,6 +368,11 @@ final class Session: @unchecked Sendable {
     // only for a server that lists the codec here.
     if host.hooks.compressedFrames {
       response["frame_codecs"] = [FrameDecoder.codec]
+      // and how fast it compresses while its large model proves itself
+      // behind the small one: the phone's setting, read once per connection
+      if let level = host.hooks.shadowCodecLevel {
+        response["shadow_codec_level"] = level
+      }
     }
     for (key, value) in host.backend.describe() {
       response[key] = value

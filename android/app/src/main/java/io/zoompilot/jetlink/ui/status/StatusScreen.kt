@@ -73,6 +73,8 @@ fun StatusScreen(graph: AppGraph, state: StatusState, openModels: () -> Unit, op
         start = { ServerService.start(context) },
         refreshCatalog = { graph.scope.launch { graph.server.refreshCatalog() } },
         askUsb = graph.usb::connect,
+        // Call Comma to Hotspot lives in Settings alone
+        callHotspot = null,
     )
     LinkHaptics(state.snapshot.link.state)
     StatusScaffold(state, actions, openLogs)

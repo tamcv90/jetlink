@@ -97,6 +97,16 @@ struct ServerHooksTests {
       let hello = try client.hello()
       #expect(hello["frame_codecs"] == nil)
     }
+    // the phone's level for frames behind the comma's small model, with the codec only
+    try serve(hooks: ServerHooks(shadowCodecLevel: -5)) { _, client in
+      let hello = try client.hello()
+      #expect(Set(hello.keys) == python.union(["shadow_codec_level"]))
+      #expect(hello["shadow_codec_level"] as? Int == -5)
+    }
+    try serve(hooks: ServerHooks(compressedFrames: false, shadowCodecLevel: 1)) { _, client in
+      let hello = try client.hello()
+      #expect(hello["shadow_codec_level"] == nil)
+    }
     let trt = FlakyBackend(describing: ["trt_version": "10.3.0"])
     try serve(hooks: ServerHooks(sleepAfter: 900), backend: trt) { _, client in
       let hello = try client.hello()

@@ -36,6 +36,10 @@ public struct ServerHooks: Sendable {
   /// Offer FrameDecoder.codec in HELLO_RESP's `frame_codecs`, so a comma that
   /// can compresses each frame's image. Plain frames are taken either way.
   public var compressedFrames: Bool
+  /// The zstd level a comma compresses at while its large model proves itself
+  /// behind the small one, sent in HELLO_RESP's `shadow_codec_level` with the
+  /// codec. nil sends nothing: the comma's own default (-5).
+  public var shadowCodecLevel: Int?
 
   public init(
     telemetry: @escaping @Sendable () -> [String: Any] = { [:] },
@@ -44,7 +48,8 @@ public struct ServerHooks: Sendable {
     gadgetIdle: (@Sendable (GadgetIdleEvent) -> Bool)? = nil,
     shutdown: (@Sendable (_ reason: String) -> (@Sendable () -> Void)?)? = nil,
     fatal: (@Sendable (any Error) -> Void)? = nil,
-    compressedFrames: Bool = true
+    compressedFrames: Bool = true,
+    shadowCodecLevel: Int? = nil
   ) {
     self.telemetry = telemetry
     self.thermal = thermal
@@ -53,5 +58,6 @@ public struct ServerHooks: Sendable {
     self.shutdown = shutdown
     self.fatal = fatal
     self.compressedFrames = compressedFrames
+    self.shadowCodecLevel = shadowCodecLevel
   }
 }

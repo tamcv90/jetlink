@@ -57,6 +57,8 @@ class StatusActions(
     val start: () -> Unit = {},
     val refreshCatalog: () -> Unit = {},
     val askUsb: () -> Unit = {},
+    /** Call Comma to Hotspot, offered over Wi-Fi while no comma is connected; null hides it. */
+    val callHotspot: (() -> Unit)? = null,
 )
 
 /**
